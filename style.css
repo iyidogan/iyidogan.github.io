@@ -1,0 +1,56 @@
+/* Colours: change these to restyle the whole site */
+:root {
+  --bg: #fbfcfc;
+  --text: #1c2526;
+  --muted: #5a6769;
+  --accent: #0b5c63;
+  --line: #d8dfe0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14191a;
+    --text: #e4eaea;
+    --muted: #9dabad;
+    --accent: #7cc7cd;
+    --line: #313b3d;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 3rem 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.55 Charter, "Bitstream Charter", Cambria, Georgia, serif;
+}
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.meta { color: var(--muted); }
+
+/* Photo and introduction */
+.intro { display: grid; grid-template-columns: 11rem 1fr; gap: 2rem; align-items: start; margin-bottom: 2rem; }
+.intro img { width: 100%; height: auto; border-radius: 4px; }
+h1 { font-size: 1.4rem; line-height: 1.2; margin: 0 0 0.75rem; }
+p { margin: 0 0 0.75rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+
+/* Sections that open and close when clicked */
+summary { cursor: pointer; width: fit-content; padding: 0.3rem 0; }
+summary:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.top { border-top: 1px solid var(--line); padding: 0.75rem 0; }
+.top > summary h2 { display: inline; font-size: 1.2rem; }
+.top > details { margin-left: 1.25rem; }
+.top > details > summary { color: var(--accent); }
+ul { list-style: none; margin: 0.25rem 0 1rem; padding: 0 0 0 1.25rem; }
+li { margin-bottom: 0.7rem; }
+.abstract summary { color: var(--muted); font-size: 0.95rem; padding: 0.1rem 0; }
+.abstract p { margin: 0.25rem 0 0.5rem; }
+
+/* Phones */
+@media (max-width: 34rem) {
+  .intro { grid-template-columns: 1fr; gap: 1.25rem; }
+  .intro img { width: 9rem; }
+  .top > details { margin-left: 0.5rem; }
+}
